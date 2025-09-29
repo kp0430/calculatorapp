@@ -24,6 +24,62 @@ class CalculatorHome extends StatefulWidget {
 
 class _CalculatorHomeState extends State<CalculatorHome> { 
   String displayText = "0";
+  String firstOperand = ""; 
+  String operator = ""; 
+  String secondOperand = "";
+
+  void buttonPressed(String value) {
+    setState(() {
+      // Reset to default when pressing C
+      if (value == "C") {
+         displayText = "0";
+         firstOperand = ""; 
+         operator = ""; 
+         secondOperand = "";
+      }
+      else if (value == "+" || value == "-" || value == "/" || value =="*") {
+          if(firstOperand.isEmpty) {
+            firstOperand = displayText;
+          }
+          operator = value;
+          displayText = "0";
+      }
+      else if (value == "=") {
+        if(!firstOperand.isEmpty && !operator.isEmpty) {
+          secondOperand = displayText;
+          double num1 = double.parse(firstOperand);
+          double num2 = double.parse(secondOperand);
+          double result = 0;
+
+          switch(operator) {
+            case "+":
+            result = num1 + num2;
+            break;
+            case "-":
+            result = num1 - num2;
+            break;
+            case "*":
+            result = num1 * num2;
+            break;
+            case "/":
+            result = num1 / num2; //dart automatically handles! less work. nice.
+          }
+          displayText = result.toString();
+          firstOperand = "";
+          operator = "";
+          secondOperand = "";
+        }
+      }
+      else{
+        if(displayText == "0") {
+          displayText = value;
+        }
+        else{
+          displayText +=value;
+        }
+      }
+    });
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -63,9 +119,7 @@ class _CalculatorHomeState extends State<CalculatorHome> {
           child: Padding(
             padding: const EdgeInsets.all(4.0),
             child: ElevatedButton(
-              onPressed: () {
-                
-              },
+              onPressed: () => buttonPressed(btnText),
               style: ElevatedButton.styleFrom(
                 padding: const EdgeInsets.all(20),
               ),
